@@ -1,3 +1,4 @@
+import BreakEven from "./BreakEven.js";
 const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 function Sim({ title, s }) {
@@ -22,5 +23,6 @@ export default function Results({ data }) {
     <div className="scroll"><table><thead><tr><th>Option</th><th>Compute</th><th>Storage</th><th>Transfer</th><th>Monthly total</th></tr></thead>
       <tbody>{Object.entries(costs).map(([k, c]) => (<tr key={k}><td>{k}<small>{c.note}</small></td><td>{inr(c.compute)}</td><td>{inr(c.storage)}</td><td>{inr(c.transfer)}</td><td><b>{inr(c.total)}</b></td></tr>))}</tbody></table></div>
     <Sim title={`IaaS VM ${e.iaas.size}`} s={e.iaas} /><Sim title="PaaS" s={e.paas} />
+    <BreakEven costs={costs} />
   </div>);
 }
