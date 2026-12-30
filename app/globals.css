@@ -8,3 +8,8 @@ button{font:inherit;padding:.5rem 1rem;background:#1f4e8c;color:#fff;border:0;bo
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #8886;padding:.4rem;text-align:left}small{display:block;opacity:.7}
 svg{width:100%}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.5rem}
 body { background: Canvas; color: CanvasText; }
+
+@media print {
+    :root { color-scheme: light; }
+    nav, button { display: none; }
+  }
